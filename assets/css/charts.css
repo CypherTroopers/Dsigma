@@ -1,0 +1,326 @@
+/* Shared presentation panels */
+.ds-volume,
+.ds-architecture,
+.ds-roadmap {
+  container-type: inline-size;
+  padding: 5% 3.5%;
+  background: radial-gradient(ellipse, #063567, #061f3d 90%);
+  border-radius: 13px;
+  color: #fff;
+  text-align: center;
+  line-height: 1.35;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.ds-volume figcaption,
+.ds-roadmap figcaption {
+  font-weight: 700;
+  letter-spacing: -.03em;
+  font-size: clamp(1.15rem, 3.5cqi, 1.8rem);
+}
+
+/* Market volume. Without JavaScript the chart reads as a year/value table. */
+.ds-volume small {
+  display: block;
+  color: #bed3eb;
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  font-size: .75rem;
+}
+
+.volume-plot {
+  color: #bfdaef;
+  margin: 1.5rem 0;
+  font-size: .8rem;
+}
+
+.volume-plot dl {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1rem;
+}
+
+.volume-plot dd {
+  font-size: clamp(.84rem, 2.1cqi, 1.15rem);
+  font-weight: 700;
+  color: #64e8fa;
+}
+
+.volume-plot.plotted {
+  position: relative;
+  height: clamp(13rem, 36cqi, 22rem);
+  margin: 3rem 3% 3.5rem 3.5rem;
+  font-size: .75rem;
+}
+
+.plotted .volume-unit {
+  position: absolute;
+  right: calc(100% + 2.1rem);
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+.volume-ticks {
+  position: absolute;
+  inset: 0 calc(100% + .4rem) 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+.volume-plot.plotted dl {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  border-bottom: 1px solid #ffffff40;
+  background: linear-gradient(#ffffff26 1px, transparent 1px) 0 0 / 100% 20%;
+}
+
+/* The two offset layers give the area a thin, brighter upper edge. */
+.volume-plot.plotted dl::before,
+.volume-plot.plotted dl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, var(--curve), 100% 100%);
+  background: linear-gradient(#817aff, #535bd921);
+}
+
+.volume-plot.plotted dl::after {
+  transform: translateY(2px);
+  background: linear-gradient(#37479d, #0d2858);
+  opacity: .72;
+}
+
+.volume-plot.plotted dl > div {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  white-space: nowrap;
+}
+
+.volume-plot.plotted dl > div::before {
+  content: "";
+  position: absolute;
+  width: .85rem;
+  height: .85rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #53e1f5;
+}
+
+.volume-plot.plotted dt,
+.volume-plot.plotted dd {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.volume-plot.plotted dt { top: calc(100% + .75rem); }
+.volume-plot.plotted dd { bottom: calc(100% + .8rem); }
+.volume-plot.plotted div:first-child :is(dt, dd) { transform: none; }
+.volume-plot.plotted div:last-child :is(dt, dd) { transform: translateX(-100%); }
+
+/* Key features. Stack cards on narrow screens instead of shrinking the text. */
+.ds-architecture {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+.ds-architecture figcaption {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.ds-architecture figcaption b {
+  display: block;
+  font-size: 1.5rem;
+  letter-spacing: -.06em;
+}
+
+.ds-architecture figcaption span,
+.roadmap-launch > b {
+  color: #64e8fa;
+}
+
+.ds-architecture small {
+  display: block;
+  color: #bed3eb;
+  font-weight: 400;
+  font-size: .8rem;
+  margin-top: .45rem;
+}
+
+.architecture-ring { display: none; overflow: visible; }
+
+.ds-architecture dl {
+  display: grid;
+  gap: .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  margin-top: 1rem;
+  position: relative;
+}
+
+.ds-architecture dl > div {
+  background: linear-gradient(#58ccdf, #58ccdf) center top / 72% 2px no-repeat #1d466f;
+  border-radius: .6rem;
+  padding: .9rem .75rem;
+}
+
+.ds-architecture dt {
+  font-size: clamp(.96rem, 2.15cqi, 1.2rem);
+}
+
+.ds-architecture dt::after {
+  content: "";
+  display: block;
+  margin: .55rem auto;
+  background: #e9f4ffad;
+  height: 1px;
+  width: 65%;
+}
+
+.ds-architecture dd {
+  color: #cee4fa;
+  font-size: clamp(.88rem, 1.85cqi, 1.05rem);
+  text-wrap: balance;
+}
+
+@container (min-width: 39rem) {
+  .ds-architecture figcaption {
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: 25%;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 50%;
+    background: #173e6b;
+    border: 2px solid #6e76f4;
+    font-size: 2.35cqi;
+  }
+
+  .ds-architecture figcaption b { font-size: 3.2cqi; }
+
+  .architecture-ring {
+    display: block;
+    position: absolute;
+    width: 70%;
+    height: 75%;
+    left: 15%;
+    top: 12.5%;
+  }
+
+  .ds-architecture dl {
+    grid-area: 1 / 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      ".       speed    ."
+      "gas     .        book"
+      "audit   .        settle"
+      ".       security .";
+    margin: 0;
+    gap: 3.5cqi 2cqi;
+  }
+
+  .ds-architecture dl > :nth-child(1) { grid-area: speed; }
+  .ds-architecture dl > :nth-child(2) { grid-area: book; }
+  .ds-architecture dl > :nth-child(3) { grid-area: settle; }
+  .ds-architecture dl > :nth-child(4) { grid-area: security; }
+  .ds-architecture dl > :nth-child(5) { grid-area: audit; }
+  .ds-architecture dl > :nth-child(6) { grid-area: gas; }
+}
+
+/* Product roadmap */
+.roadmap-track {
+  display: grid;
+  text-align: left;
+  margin-top: 6%;
+  --dot: #62e9f2;
+}
+
+.roadmap-track > div {
+  position: relative;
+  padding: 0 0 1rem 1.4rem;
+}
+
+.roadmap-track > div::before {
+  content: "";
+  position: absolute;
+  left: .48rem;
+  top: .65rem;
+  height: 100%;
+  border-left: 1px solid #bbd6ea;
+}
+
+.roadmap-track > div:last-child::before { display: none; }
+
+.roadmap-track > div::after {
+  content: "";
+  position: absolute;
+  left: .48rem;
+  top: .65rem;
+  width: .95rem;
+  height: .95rem;
+  border-radius: 50%;
+  border: 3px solid var(--dot);
+  box-sizing: border-box;
+  background: #f5fbff;
+  transform: translate(-50%, -50%);
+}
+
+.ds-roadmap .roadmap-track ul {
+  background: #1e4875;
+  padding: .95rem .8rem .95rem 1.85rem;
+  border-radius: .65rem;
+  margin: .65rem 0 0;
+  font-size: .94rem;
+  color: white;
+  list-style-type: disc;
+}
+
+.roadmap-track ul li { padding: 0; }
+.roadmap-track ul li::marker { color: var(--dot); }
+.roadmap-launch { --dot: #b5b7ff; }
+.ds-roadmap .roadmap-launch ul { background: #5558cb; }
+
+@container (min-width: 39rem) {
+  .roadmap-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .roadmap-track > div {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 .3rem;
+    font-size: .94rem;
+  }
+
+  .roadmap-track > div::before {
+    top: 2.6rem;
+    left: 50%;
+    height: auto;
+    width: 100%;
+    border: 0;
+    border-top: 1px solid #bbd6ea;
+  }
+
+  .roadmap-track > div::after {
+    top: 2.6rem;
+    left: 50%;
+  }
+
+  .ds-roadmap .roadmap-track ul {
+    text-align: left;
+    margin-top: 3rem;
+    padding: 1rem .6rem 1rem 1.45rem;
+    font-size: clamp(.83rem, 1.8cqi, 1rem);
+    flex: 1;
+  }
+}

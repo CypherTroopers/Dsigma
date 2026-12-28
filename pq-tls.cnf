@@ -1,0 +1,15 @@
+# Loaded only by the opt-in HTTPS process.
+config_diagnostics = 1
+openssl_conf = deepsigma_init
+
+[deepsigma_init]
+ssl_conf = deepsigma_ssl
+
+[deepsigma_ssl]
+system_default = deepsigma_tls
+
+[deepsigma_tls]
+MinProtocol = TLSv1.3
+MaxProtocol = TLSv1.3
+Groups = X25519MLKEM768
+SignatureAlgorithms = mldsa87

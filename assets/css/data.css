@@ -1,0 +1,298 @@
+/* Feature comparison. Keep platforms side by side on small screens. */
+.comparison {
+  counter-reset: feature;
+  container-type: inline-size;
+  color: #555d77;
+  line-height: 1.45;
+  background: white;
+}
+
+.comparison table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  border-spacing: 0.5rem;
+  font-size: 0.93rem;
+}
+
+.comparison thead th,
+.comparison td {
+  padding: 1.1rem;
+  border-radius: 0.8rem;
+  background: #f0f0fc;
+  box-shadow: 0 4px 10px #11245512;
+}
+
+.comparison thead th:first-child,
+.comparison td:first-child {
+  color: #cbdced;
+  background: radial-gradient(ellipse, #0b3568, #061f3e);
+}
+
+.comparison thead th {
+  font-size: 1.15rem;
+  vertical-align: middle;
+}
+
+.comparison thead th:first-child,
+.comparison td:first-child b {
+  color: white;
+}
+
+.comparison thead small {
+  float: right;
+  margin-top: 0.22rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.comparison tbody th {
+  padding: 0.75rem 0.3rem 0;
+  font-size: 0.81rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  counter-increment: feature;
+}
+
+.comparison tbody th::before {
+  content: counter(feature, decimal-leading-zero);
+  font-weight: 400;
+  border-right: 1px solid #b8bcc7;
+  padding-right: 0.55rem;
+  margin-right: 0.55rem;
+}
+
+.comparison td {
+  vertical-align: top;
+  padding-left: 2.9rem;
+}
+
+.comparison td b {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.comparison td small {
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.comparison td b::before {
+  content: "✓";
+  float: left;
+  margin: 0.1rem 0 0 -1.8rem;
+  color: #062148;
+  background: #26e44c;
+  border-radius: 50%;
+  width: 1.05rem;
+  text-align: center;
+  font-size: 0.83rem;
+  line-height: 1.05rem;
+}
+
+.comparison td:last-child b::before {
+  content: "×";
+  color: #ba3454;
+  background: #ffe3e5;
+}
+
+@container (max-width: 610px) {
+  .comparison table {
+    border-spacing: 0.2rem 0.4rem;
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+  }
+
+  .comparison thead th,
+  .comparison td {
+    padding: 0.75rem 0.55rem;
+  }
+
+  .comparison thead th,
+  .comparison td b {
+    font-size: 0.94rem;
+  }
+
+  .comparison thead small {
+    float: none;
+    display: block;
+    font-size: 0.67rem;
+  }
+
+  .comparison td b::before {
+    display: none;
+  }
+}
+
+/* Supply, vesting and use of tokens. */
+.allocation {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.6rem;
+  max-width: 697px;
+  background: radial-gradient(ellipse, #0c3669, #062042);
+  color: white;
+  border-radius: 0.8rem;
+  padding: clamp(0.65rem, 3vw, 1.75rem);
+  line-height: 1.45;
+}
+
+.allocation figcaption {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.65rem;
+}
+
+.allocation-group,
+.allocation-total {
+  background: #204976;
+  border-radius: 0.65rem;
+  padding: 1rem clamp(0.85rem, 2.3vw, 1.4rem);
+}
+
+.allocation-group.private-round {
+  background: #4b57c4;
+  box-shadow: inset 0 0 0 1px #64dbff;
+}
+
+.allocation-group h3,
+.allocation-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.allocation-group h3 {
+  border-bottom: 1px solid #39d8ea;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.allocation b {
+  font-size: 1.35rem;
+}
+
+.allocation-total b {
+  color: #39ebfa;
+}
+
+.allocation dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@container (max-width: 410px) {
+  .allocation dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+.allocation dl > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.allocation dt {
+  text-transform: uppercase;
+  font-size: 0.695rem;
+  letter-spacing: 0.085em;
+  color: #bed9f8;
+}
+
+.allocation .private-round dt {
+  color: #eef6ff;
+}
+
+.allocation dd {
+  margin-top: 0.28rem;
+  color: inherit;
+  line-height: 1.52;
+  font-size: 0.91rem;
+}
+
+.allocation dl > div:first-child dd {
+  font-weight: 700;
+}
+
+/* Leadership profiles. Keep portraits independent of the editable bios. */
+.team-bios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  container-type: inline-size;
+  color: #0b345b;
+}
+
+.team-bios article {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 0.8rem;
+  background: #f7f8fe;
+  padding-right: 1rem;
+  box-shadow: 0 4px 14px #12264e17;
+}
+
+.team-bios img {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  border-radius: inherit;
+  max-width: 178px;
+  justify-self: center;
+}
+
+.team-bios h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+}
+
+.team-bios span {
+  font-size: 0.9rem;
+  color: #53589d;
+}
+
+.team-bios p {
+  margin: 0.55rem 0 0;
+  color: inherit;
+  font-size: 0.89rem;
+  line-height: 1.45;
+}
+
+.team-bios article > div {
+  padding-block: 1rem;
+}
+
+@container (max-width: 700px) {
+  .team-bios article {
+    grid-column: 1 / -1;
+    gap: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media print {
+  .comparison tr,
+  .allocation-group,
+  .team-bios article {
+    break-inside: avoid;
+  }
+
+  .comparison,
+  .allocation,
+  .team-bios {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

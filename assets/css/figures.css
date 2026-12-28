@@ -1,0 +1,113 @@
+/* Headings are plain text in each page. Only the candle pattern is decorative. */
+.market-banner {
+  container-type: inline-size;
+  background: linear-gradient(110deg, #05142bbe, #091e36a8),
+              url(../images/market.svg) center / 100% 100%, #09203a;
+  color: #f8fbff;
+  padding: 12% 6.8%;
+  border-radius: 13px;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.market-banner::before {
+  --corner: linear-gradient(#28c5aa, #28c5aa);
+  content: "";
+  position: absolute;
+  inset: 3%;
+  pointer-events: none;
+  background:
+    var(--corner) top left, var(--corner) top left,
+    var(--corner) top right, var(--corner) top right,
+    var(--corner) bottom left, var(--corner) bottom left,
+    var(--corner) bottom right, var(--corner) bottom right;
+  background-size: 16px 1px, 1px 16px;
+  background-repeat: no-repeat;
+}
+
+.market-banner figcaption {
+  font-size: clamp(1.3rem, 6.2cqi, 4.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.market-banner figcaption span {
+  color: #26d588;
+  font-weight: 400;
+  background: #00694933;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.market-banner figcaption::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: clamp(.85rem, 6cqi, 3rem);
+  width: 86.4%;
+  height: 1px;
+  background: #28c5aa45;
+}
+
+/* Keep the figure intact when moving it into the zoom dialog. */
+.figure-frame {
+  position: relative;
+  margin: 26px 0;
+}
+
+.figure-frame:first-child {
+  margin-top: 0;
+}
+
+.figure-frame > .graphic,
+.canvas > .graphic {
+  margin: 0;
+}
+
+.expand {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #0b263ae6;
+  color: white;
+  border: 1px solid #ffffff59;
+  border-radius: 7px;
+  cursor: zoom-in;
+  opacity: 0;
+  transition: opacity .18s;
+}
+
+.figure-frame:hover .expand,
+.expand:focus-visible {
+  opacity: 1;
+}
+
+.figure-frame > .graphic {
+  cursor: zoom-in;
+}
+
+.canvas.fullsize > .graphic {
+  width: 1280px;
+  max-width: none;
+}
+
+@media (hover: none) {
+  .expand {
+    position: static;
+    margin: 4px 0 0 auto;
+    background: var(--tint);
+    color: var(--accent);
+    opacity: 1;
+  }
+}
+
+@media print {
+  .expand { display: none; }
+}

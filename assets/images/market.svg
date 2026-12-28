@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
+  <!-- Decorative candles shared by pitch headings. -->
+  <defs>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" fill="none" stroke="#4b7f9f" opacity=".15"/>
+    </pattern>
+    <linearGradient id="distance">
+      <stop stop-color="white" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="white" stop-opacity=".25"/>
+      <stop offset="1" stop-color="white" stop-opacity=".85"/>
+    </linearGradient>
+    <mask id="fade"><rect width="1000" height="500" fill="url(#distance)"/></mask>
+  </defs>
+  <rect width="1000" height="500" fill="url(#grid)"/>
+  <g mask="url(#fade)" stroke-linecap="round" fill="none">
+    <g stroke="#17b497">
+      <path stroke-width="2" d="M15 460v-80 M69 490V325 M90 418V315 M156 399V271 M178 300V185 M223 281V169 M266 259V165 M287 207V144 M345 304V172 M406 373V251 M448 392V320 M505 388V238 M528 325V240 M550 296V181 M594 234V112 M659 228V127 M681 184V97 M702 139V58 M767 190V79 M811 217V163 M833 232V138 M876 186V94 M898 151V72 M921 115V-8 M984 102V-8"/>
+      <path stroke-width="12" d="M15 446v-41 M69 468V362 M90 362V340 M156 369V294 M178 294V212 M223 248V209 M266 237V193 M287 193V180 M345 275V217 M406 329V315 M448 361V354 M505 358V274 M528 274V263 M550 263V210 M594 218V161 M659 195V152 M681 152V113 M702 113V84 M767 165V137 M811 194V182 M833 182V162 M876 166V137 M898 137V101 M921 101V22 M984 72V23"/>
+    </g>
+    <g stroke="#dd5373">
+      <path stroke-width="2" d="M41 345V492 M112 311V395 M134 329V445 M200 198V287 M245 177V270 M309 135V251 M326 192V295 M363 211V313 M384 264V368 M427 295V395 M468 323V410 M485 340V397 M572 167V298 M615 93V218 M637 148V225 M724 56V151 M746 96V187 M790 117V224 M855 133V193 M942 -8V53 M963 9V104"/>
+      <path stroke-width="12" d="M41 389V467 M112 340V356 M134 356V372 M200 212V248 M245 209V237 M309 180V214 M326 214V275 M363 217V287 M384 287V329 M427 315V361 M468 354V368 M485 368V382 M572 209V222 M615 161V179 M637 179V195 M724 84V117 M746 117V165 M790 137V194 M855 162V169 M942 22V38 M963 38V72"/>
+    </g>
+  </g>
+</svg>

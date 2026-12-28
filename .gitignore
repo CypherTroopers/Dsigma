@@ -1,0 +1,9 @@
+__pycache__/
+.deepsigma/
+*.crt
+*.key
+*.pem
+*.p12
+*.pfx
+
+/dist/

@@ -1,0 +1,95 @@
+/* Editable diagrams on the Business Model page. */
+.flow-diagram {
+  container-type: inline-size;
+}
+
+.flow-diagram > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: radial-gradient(ellipse, #083465, #061f40 85%);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 24px;
+  text-anchor: middle;
+  fill: #f5fbff;
+}
+
+.flow-diagram circle {
+  fill: #193e6c;
+  stroke: #6e7cea;
+  stroke-width: 3;
+}
+
+.flow-diagram .flow-lines {
+  fill: none;
+  stroke-width: 2;
+}
+
+.flow-node rect {
+  fill: #204a79;
+}
+
+.flow-node path {
+  fill: none;
+  stroke: #4bc0df;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.flywheel .flow-node {
+  font-size: 28px;
+}
+
+.flywheel .flow-cycle {
+  font-size: 20px;
+  font-weight: 400;
+  fill: #b3d5f3;
+}
+
+.flow-title {
+  font-size: 34px;
+}
+
+.flow-products,
+.flow-labels {
+  font-size: 17px;
+}
+
+.flow-labels {
+  font-weight: 400;
+}
+
+.flow-dex {
+  font-size: 20px;
+}
+
+.flow-narrow {
+  display: none;
+}
+
+/* Stack the model on narrow screens. Coordinates use the SVG's 1000-unit width. */
+@container (max-width: 620px) {
+  .flywheel .flow-node { font-size: 33px; }
+  .flywheel .flow-cycle { font-size: 25px; }
+  .flywheel .flow-name { font-size: 28px; }
+
+  .flow-diagram > .business-model { aspect-ratio: 1000 / 1450; }
+  .business-model .flow-wide { display: none; }
+  .business-model .flow-narrow { display: inline; }
+  .business-model .flow-lines { stroke-width: 4; }
+  .business-model .flow-title { transform: translate(500px, 85px); font-size: 58px; }
+  .business-model .flow-user { transform: translate(500px, 216px) scale(1.7); }
+  .business-model .flow-products { transform: translate(500px, 508px) scale(2.25); }
+  .business-model .flow-dex { transform: translate(500px, 749px) scale(2.25); }
+  .business-model .flow-token { transform: translate(250px, 1280px) scale(1.9); }
+  .business-model .flow-dao { transform: translate(750px, 1280px) scale(1.9); }
+  .business-model .flow-labels { font-size: 35px; }
+  .business-model .flow-incentives { transform: translate(260px, 395px); }
+  .business-model .flow-usage { transform: translate(740px, 395px); }
+  .business-model .flow-fees { transform: translate(655px, 644px); }
+  .business-model .flow-liquidity { transform: translate(250px, 958px); }
+  .business-model .flow-burn { transform: translate(250px, 1040px); }
+  .business-model .flow-governance { transform: translate(750px, 958px); }
+  .business-model .flow-contribution { transform: translate(750px, 1040px); }
+}
