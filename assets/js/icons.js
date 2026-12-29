@@ -18,14 +18,8 @@ document.body.insertAdjacentHTML("afterbegin", `
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9q0 2-2 2H4q-2 0-2-2z M2 10h20"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0z M12 11v5 M12 7h.01"/></symbol>
     <symbol id="i-press" viewBox="0 0 24 24"><path d="M5 21h15q2 0 2-2V7h-4 M5 21q-3 0-3-3V3h16v15q0 3 2 3 M6 7h8M6 11h3v4H6zM12 11h2m-2 4h2"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V6q0-2-2-1L5 7q-2 0-2 2v10q0 2 2 2h14q2 0 2-2V9H4 M21 13h-5a2 2 0 0 0 0 4h5"/></symbol>
-    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M2 9h20L12 3z M5 12v6m5-6v6m4-6v6m5-6v6 M2 21h20"/></symbol>
-    <symbol id="i-coin" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9 M12 6v2m0 8v2"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M2 9h20 M6 15h4"/></symbol>
     <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></symbol>
     <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
   </defs>

@@ -84,18 +84,13 @@
     ["#competitive-advantage", "#advantage"],
     ["#the-consensus-protocol-advantage", "#consensus"],
     ["#business-model", "#business"],
-    ["#deal-terms", "#terms"],
-    ["#pitch", "#summary"]
+    ["#deal-terms", "#terms"]
   ]);
 
   function followHash() {
     setMenu(false);
     const alias = aliases.get(location.hash);
     if (alias) location.replace(alias);
-    else if (current && location.hash !== "#checkout") {
-      // Clear private details on navigation, never on a scroll past checkout.
-      document.getElementById("checkout")?.dispatchEvent(new Event("leave"));
-    }
   }
 
   document.addEventListener("click", event => {

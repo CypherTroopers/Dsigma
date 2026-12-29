@@ -65,7 +65,7 @@ class ServerTest(unittest.TestCase):
             self.assertEqual(response.status, 200)
             page = response.read()
             self.assertIn(b'<section id="summary"', page)
-            self.assertIn(b'<section id="checkout"', page)
+            self.assertIn(b'<section id="press"', page)
             self.assertNotIn(b'<script src=', page)
             conn.request("HEAD", "/pq_tls.py")
             self.assertEqual(conn.getresponse().status, 404)

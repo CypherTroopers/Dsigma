@@ -36,7 +36,8 @@
 }
 
 html {
-  scroll-padding-top: calc(var(--bar) + 22px);
+  --anchor-offset: calc(var(--bar) + 22px);
+  scroll-padding-top: var(--anchor-offset);
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
 }
@@ -55,20 +56,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button, input, select {
+button {
   font: inherit;
   color: inherit;
-}
-
-button, a {
-  touch-action: manipulation;
-}
-
-button {
   border: 0;
   padding: 0;
   background: none;
   cursor: pointer;
+}
+
+button, a {
+  touch-action: manipulation;
 }
 
 a {
@@ -121,7 +119,7 @@ header {
   z-index: 20;
 }
 
-.head, .headlinks, .headlinks a, .headlinks button, .actions, .primary, .secondary, .menuBtn, .note {
+.head, .topdoc, .actions, .primary, .secondary, .menuBtn, .note {
   display: flex;
   align-items: center;
 }
@@ -148,25 +146,20 @@ header {
   color: var(--ink);
 }
 
-.headlinks {
+.topdoc {
   margin-left: auto;
-  gap: 28px;
   font-size: .92rem;
   font-weight: 700;
-}
-
-.headlinks a, .headlinks button {
-  gap: 9px;
   color: var(--ink);
   min-height: 42px;
 }
 
-.headlinks button:hover, .headlinks a:hover {
+.topdoc:hover {
   text-decoration: none;
   color: var(--accent);
 }
 
-.headlinks .topcta, .primary, .secondary {
+.primary, .secondary {
   background: var(--ink);
   color: white;
   justify-content: center;
@@ -182,7 +175,7 @@ header {
   transition: background .16s, color .16s;
 }
 
-.headlinks .topcta:hover, .primary:hover {
+.primary:hover {
   color: white;
   background: #074b5a;
   text-decoration: none;
@@ -198,12 +191,6 @@ header {
   background: #f4f8f9;
   color: var(--accent);
   text-decoration: none;
-}
-
-.primary:disabled {
-  background: #cbd4de;
-  color: #51606c;
-  cursor: default;
 }
 
 .menuBtn, #shade {
@@ -302,6 +289,13 @@ main > section + section {
   margin-top: clamp(38px, 5vw, 68px);
   padding-top: clamp(28px, 3vw, 40px);
   border-top: 1px solid var(--edge);
+}
+
+/* Let the last heading reach the same position as earlier menu targets. */
+@media screen {
+  main > section:last-child {
+    min-height: calc(100dvh - var(--anchor-offset) - 45px);
+  }
 }
 
 /* Summary */
@@ -706,20 +700,12 @@ dd {
     gap: 10px;
   }
 
-  .headlinks {
-    gap: 19px;
-  }
-
   main {
     padding-top: 25px;
   }
 
   .metrics > div {
     padding: 0 16px;
-  }
-
-  .headlinks .topdoc {
-    display: none;
   }
 }
 
@@ -734,21 +720,6 @@ dd {
 
   .head {
     gap: 7px;
-  }
-
-  .headlinks {
-    gap: 14px;
-  }
-
-  .headlinks .topcta {
-    padding: 10px 12px;
-    white-space: nowrap;
-    min-height: 38px;
-    font-size: .84rem;
-  }
-
-  .topcta .ico {
-    display: none;
   }
 
   .brand {
@@ -875,33 +846,12 @@ dd {
     gap: 3px;
   }
 
-  .headlinks {
-    gap: 9px;
-  }
-
-  .headlinks .topcta {
-    font-size: .78rem;
-    padding: 9px;
-  }
-
   .hero p {
     max-width: 93%;
   }
 }
 
 @media (max-width: 350px) {
-  .headlinks .topcta span {
-    position: absolute;
-    clip-path: inset(100%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
-  .headlinks .topcta:after {
-    content: "KYC";
-  }
-
   .kicker:before {
     display: none;
   }
@@ -912,7 +862,7 @@ dd {
 }
 
 @media print {
-  header, nav, .actions, .secondary, #checkout, #shade, dialog#viewer {
+  header, nav, .actions, .secondary, #shade, dialog#viewer {
     display: none !important;
   }
 
@@ -1048,17 +998,7 @@ dd {
   background: var(--accent);
 }
 
-/* Fee notice */
-
-.brief {
-  margin-top: 36px;
-  padding-top: 30px;
-  border-top: 1px solid var(--edge);
-}
-
-.brief h3 {
-  margin: 0 0 10px;
-}
+/* Disclosures */
 
 .smalltext {
   max-width: 90ch;
@@ -1067,10 +1007,6 @@ dd {
 .smalltext p {
   font-size: .975rem;
   line-height: 1.7;
-}
-
-.brief em {
-  font-style: normal;
 }
 
 /* Deal terms, documents and press */
@@ -1183,19 +1119,11 @@ body:has(#viewer[open]) {
   .prose {
     font-size: 1.025rem;
   }
-
-  .headlinks {
-    gap: 18px;
-  }
 }
 
 @media (max-width: 700px) {
   .hero p {
     max-width: 85%;
-  }
-
-  .brief {
-    padding-top: 25px;
   }
 
   .prose, .prose p, .summaryText li {
@@ -1246,10 +1174,6 @@ body:has(#viewer[open]) {
 @media (max-width: 390px) {
   .hero p {
     max-width: 97%;
-  }
-
-  .headlinks .topcta {
-    font-size: .8rem;
   }
 }
 

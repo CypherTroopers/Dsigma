@@ -35,14 +35,24 @@ class PageTest(unittest.TestCase):
             self.assertEqual(links, sections)
             self.assertCountEqual(sections, files)
             self.assertEqual(sections[0], "summary")
-            self.assertEqual(sections[-1], "checkout")
-            self.assertEqual(len(sections), 17)
+            self.assertEqual(sections[-1], "press")
+            self.assertEqual(len(sections), 16)
             self.assertEqual(html.count('<figure class="graphic '), 18)
             ids = re.findall(r'\bid="([^"]+)"', html)
             self.assertEqual(len(ids), len(set(ids)))
             for target in re.findall(r'<a [^>]*href="([^"]*)"', html):
                 if not target.startswith("https://"):
                     self.assertIn(target, ["#" + slug for slug in sections])
+
+    def test_presentation_content(self):
+        for html in (self.page, self.export):
+            main = html.partition("<main>")[2].partition("</main>")[0]
+            self.assertIn("<dt>Legal Name</dt><dd>DeepSigma Inc.</dd>", main)
+            self.assertIn("payable by DeepSigma Inc.", main)
+            self.assertNotIn('class="brief"', main)
+            self.assertNotRegex(main, r"<(?:form|input|select|textarea)\b")
+            labels = re.findall(r'<div class="(?:category|group)">([^<]+)</div>', html)
+            self.assertEqual(set(labels), {"Investor information"})
 
     def test_section_changes_are_read_on_refresh(self):
         with tempfile.TemporaryDirectory() as folder:
